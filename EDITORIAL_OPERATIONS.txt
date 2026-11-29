@@ -1,0 +1,61 @@
+NexusM&A.Pharma 12記事の予約公開
+作成・資料確認日: 2026-11-30
+
+目的
+過去のSearch Consoleで表示された「後継者」「利益・相場」「手数料」周辺の悩みを、
+既存ページと競合させず、具体的な判断・準備の記事で補う。
+新しい検索ボリュームの実測は行っていないため、効果は仮説として公開後に検証する。
+架空の成約実績、価格相場、資格・執筆監修実績は追加しない。
+
+公開計画 (日本時間、毎月1日・15日)
+2026-12-01 承継相談の最初の30分: 売却未決定の相談を増やす
+2026-12-15 修正利益とオーナー人件費: 相場ページの理解を補う
+2027-01-01 売却後の勤務継続: 引退への心理的抵抗を減らす
+2027-01-15 賃貸借と貸主: 店舗契約の確認需要を拾う
+2027-02-01 経営者保証: 借入ページの深い疑問に答える
+2027-02-15 基本合意: 手数料・中間金ページを補う
+2027-03-01 買い手調査と現場資料: 書類準備ページの次の疑問に答える
+2027-03-15 門前医師の引退: 売却前の収支整理相談へつなぐ
+2027-04-01 調剤報酬と月次収益: 制度速報より自局の判断材料を提供する
+2027-04-15 薬歴と患者情報: 引き継ぎの実務を具体化する
+2027-05-01 PMIと100日の確認: 売り手の引き継ぎ不安を減らす
+2027-05-15 仲介契約の確認: 比較検討中の相談へつなぐ
+
+一次資料
+中小企業庁 中小M&Aガイドライン
+https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline.html
+中小企業庁 経営者保証
+https://www.chusho.meti.go.jp/kinyu/keieihosyou/index.html
+個人情報保護委員会 通則編・事業承継FAQ
+https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/
+https://www.ppc.go.jp/all_faq_index/faq4-q303/
+厚生労働省 令和8年度診療報酬改定
+https://www.mhlw.go.jp/stf/newpage_67729.html
+法制度に関する記載と、当社の実務的な比較・確認提案を区別する。
+未来の制度変更を予測せず、各記事に資料確認日と最新資料の確認案内を付ける。
+
+実行
+GitHub Actions: Publish scheduled pharmacy articles
+毎日09:17 JSTに公開日を確認。予定日を過ぎた記事だけを生成する。
+遅延や一時停止の後も未公開分を次の成功実行で反映する。
+公開対象はHTML・assets・robots・sitemap等のみ。content/scripts/testsは配信しない。
+ソースは公開GitHubにあるため、予約原稿の秘匿機能はない。
+公開済み記事の一覧はcontent/published.jsonへ記録する。
+この記録コミットは公開期間中のリポジトリ活動にもなる。
+GitHubのスケジュールは定刻の保証がなく、60日間活動がないと自動停止する場合がある。
+12本公開後の継続には追加原稿と公開日が必要。
+
+停止・変更
+Actions画面で当該workflowをDisable workflowにすると予約公開を停止できる。
+content/editorial-plan.jsonの原稿・公開日を修正してpushすると次回ビルドに反映する。
+記事総数12・6か月各2本を検証するため、追加企画時はテストも更新する。
+GitHub PagesのSourceはGitHub Actionsを使用する。
+
+検証・ローカル確認
+python -m unittest discover -s tests
+python scripts/build_editorial.py
+全12本のプレビュー: python scripts/build_editorial.py --output _preview --as-of 2027-05-15
+公開用: _site、プレビュー: _preview。生成物はGit管理しない。
+公開後は新規URL・コラム一覧・sitemapを確認する。
+Search Consoleは公開後28日程度を目安に表示回数・クリック・順位を比較し、
+GA4で記事から相談ページへの遷移と問い合わせ完了を確認する。
