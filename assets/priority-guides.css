@@ -1,0 +1,8 @@
+.hero.wrap{padding-left:clamp(20px,5vw,56px);padding-right:clamp(20px,5vw,56px)}
+.priority-answer{margin:22px 0;padding:18px 0;border-block:1px solid var(--line);font-size:16px;line-height:1.9;color:var(--primary)}
+.priority-links{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:18px;font-size:15px}.priority-links a,main .list a{text-decoration:underline;text-underline-offset:4px}
+.priority-question{padding:18px 0;border-bottom:1px solid var(--line)}.priority-question summary{cursor:pointer;font-weight:700;color:var(--primary)}.priority-question p{margin:12px 0 0}
+.priority-note{font-size:14px;line-height:1.9;color:var(--muted);margin-top:18px}main [id]{scroll-margin-top:150px}
+.priority-action{display:inline-flex;max-width:100%;padding:13px 20px;background:var(--primary);color:#fff;text-decoration:none;font-size:15px;line-height:1.7}
+.priority-check{padding-left:24px;color:var(--muted)}.priority-check li{margin:12px 0}.priority-links a:focus-visible,summary:focus-visible,.priority-action:focus-visible{outline:3px solid #216c67;outline-offset:4px}
+@media(max-width:720px){.priority-links{flex-direction:column;gap:14px}.priority-action{width:100%;justify-content:center}.priority-answer{padding:16px 0}.case-stat .val{font-size:18px;overflow-wrap:anywhere}}

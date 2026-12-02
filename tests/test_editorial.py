@@ -14,6 +14,19 @@ class EditorialTests(unittest.TestCase):
     def test_monthly_schedule(self):
         self.assertEqual(len(editorial.load_articles()), 12)
 
+    def test_listing_lastmod_never_moves_backwards(self):
+        ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+        source = ET.parse(ROOT / 'sitemap.xml')
+        original = next(entry.findtext('s:lastmod', namespaces=ns) for entry in source.getroot()
+                        if entry.findtext('s:loc', namespaces=ns) == editorial.BASE + 'columns.html')
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / '_test-site'
+            editorial.build(output, '2026-12-01')
+            result = ET.parse(output / 'sitemap.xml')
+            actual = next(entry.findtext('s:lastmod', namespaces=ns) for entry in result.getroot()
+                          if entry.findtext('s:loc', namespaces=ns) == editorial.BASE + 'columns.html')
+            self.assertEqual(actual, max(original, '2026-12-01'))
+
     def test_release_boundaries_and_idempotence(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / '_test-site'

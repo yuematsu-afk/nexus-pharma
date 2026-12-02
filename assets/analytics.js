@@ -51,6 +51,8 @@
   document.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest('a[href]');
     if (!link) return;
+    // The home page already tracks its explicitly marked CTA buttons.
+    if (window.location.pathname.match(/\/(index\.html)?$/) && link.hasAttribute('data-event')) return;
 
     var href = link.getAttribute('href') || '';
     var text = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
@@ -61,6 +63,7 @@
       href.indexOf('sale-readiness-diagnosis.html') !== -1 ||
       link.classList.contains('btn') ||
       link.classList.contains('btn-primary') ||
+      link.classList.contains('priority-action') ||
       link.classList.contains('nav-cta');
 
     if (isConversionLink) {
@@ -70,5 +73,16 @@
         cta_location: link.closest('header') ? 'header' : (link.closest('footer') ? 'footer' : 'body')
       });
     }
+  });
+
+  document.querySelectorAll('form').forEach(function (form) {
+    var started = false;
+    function recordStart(event) {
+      if (started || !event.target.matches('input:not([type="hidden"]), select, textarea')) return;
+      started = true;
+      window.nexusTrackEvent('form_start', { form_id: form.id || 'contact' });
+    }
+    form.addEventListener('input', recordStart);
+    form.addEventListener('change', recordStart);
   });
 })();

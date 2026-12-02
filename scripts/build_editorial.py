@@ -89,7 +89,8 @@ def build(output, as_of):
     if articles:
         for entry in tree.getroot():
             if entry.findtext(f'{{{ns}}}loc') == BASE + 'columns.html':
-                entry.find(f'{{{ns}}}lastmod').text = articles[-1]['date']
+                lastmod = entry.find(f'{{{ns}}}lastmod')
+                lastmod.text = max(lastmod.text or '', articles[-1]['date'])
     tree.write(output / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     (output / '.nojekyll').touch()
     return [a['slug'] for a in articles]

@@ -1,6 +1,6 @@
 # Analytics setup
 
-This site includes a lightweight GA4 tracking scaffold.
+This site uses GA4 measurement ID `G-N707M7ND10`.
 
 ## 1. Add a GA4 measurement ID
 
@@ -29,7 +29,20 @@ When the ID is blank, no GA4 script is loaded and no external tracking request i
 - Clicks to `anonymous-consult.html`
 - Clicks to `sale-readiness-diagnosis.html`
 - Clicks on `.btn`, `.btn-primary`, and `.nav-cta`
-- `generate_lead` can be sent from future form completion logic through `window.nexusTrackEvent`
+- `form_start` once per form per page load when a visible field is edited
+- `generate_lead` after Web3Forms confirms success on the home and professionals forms
+- `form_error` for validation, service and network failures on those forms
+- Home-page explicitly marked CTA buttons are tracked by their existing inline handler only
+
+Lead events include `form_id` and `lead_type` to distinguish owner consultation from
+professional referrals. No field values (names, email addresses, phone numbers or
+message bodies) are added by these form events. Do not place personal information
+in URLs or UTM parameters, because page URLs are part of the analytics payload.
+If GA4 enhanced measurement also records form interactions, disable its form
+interaction option before treating custom `form_start` counts as a unique funnel.
+Mark `generate_lead` as a key event in the GA4 property and verify it in DebugView.
+Browser blocking and consent settings can prevent analytics delivery; reconcile
+lead counts with actual received inquiries rather than assuming exact equality.
 
 The event payload also includes:
 

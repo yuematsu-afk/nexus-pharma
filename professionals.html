@@ -452,7 +452,10 @@
         }
         if (!valid) ok = false;
       });
-      if (!ok) return;
+      if (!ok) {
+        if (window.nexusTrackEvent) window.nexusTrackEvent('form_error', { form_id: 'contactForm', error_type: 'validation' });
+        return;
+      }
 
       const submit = form.querySelector('.form-submit');
       submit.disabled = true;
@@ -464,15 +467,18 @@
       .then(res => res.json())
       .then(data => {
         if (data.success) {
+          if (window.nexusTrackEvent) window.nexusTrackEvent('generate_lead', { form_id: 'contactForm', lead_type: 'professional_referral' });
           form.style.display = 'none';
           success.classList.add('show');
           success.scrollIntoView({behavior: 'smooth', block: 'center'});
         } else {
+          if (window.nexusTrackEvent) window.nexusTrackEvent('form_error', { form_id: 'contactForm', error_type: 'service' });
           submit.disabled = false;
           alert('送信中にエラーが発生しました。お手数ですが、直接メールにてご連絡ください。');
         }
       })
       .catch(() => {
+        if (window.nexusTrackEvent) window.nexusTrackEvent('form_error', { form_id: 'contactForm', error_type: 'network' });
         submit.disabled = false;
         alert('送信中にエラーが発生しました。お手数ですが、直接メールにてご連絡ください。');
       });
