@@ -2,6 +2,14 @@
   var GA_MEASUREMENT_ID = 'G-N707M7ND10';
   var PLACEHOLDER_IDS = ['G-XXXXXXXXXX', ''];
 
+  // Local previews must never load GA4 or queue production events.
+  var isProduction = window.location.protocol === 'https:' &&
+    window.location.hostname === 'nexus-pharma.sasa-eru.com' &&
+    (!window.location.port || window.location.port === '443') &&
+    !/^\/_(preview|site|test-site)(\/|$)/.test(window.location.pathname);
+  window.nexusTrackEvent = function () {};
+  if (!isProduction || PLACEHOLDER_IDS.indexOf(GA_MEASUREMENT_ID) !== -1) return;
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
@@ -80,7 +88,7 @@
     function recordStart(event) {
       if (started || !event.target.matches('input:not([type="hidden"]), select, textarea')) return;
       started = true;
-      window.nexusTrackEvent('form_start', { form_id: form.id || 'contact' });
+      window.nexusTrackEvent('nexus_form_start', { form_id: form.id || 'contact' });
     }
     form.addEventListener('input', recordStart);
     form.addEventListener('change', recordStart);

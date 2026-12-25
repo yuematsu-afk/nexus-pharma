@@ -436,8 +436,10 @@
   const form = document.getElementById('contactForm');
   const success = document.getElementById('formSuccess');
   if (form) {
+    let submitting = false;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (submitting) return;
       let ok = true;
       form.querySelectorAll('[data-required]').forEach(field => {
         const row = field.closest('.form-row') || field.closest('.form-consent');
@@ -458,26 +460,30 @@
       }
 
       const submit = form.querySelector('.form-submit');
+      submitting = true;
       submit.disabled = true;
+      if (window.nexusTrackEvent) window.nexusTrackEvent('nexus_form_submit', { form_id: 'contactForm', lead_type: 'professional_referral' });
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
       })
-      .then(res => res.json())
+      .then(res => res.ok ? res.json() : { success: false })
       .then(data => {
-        if (data.success) {
+        if (data.success === true) {
           if (window.nexusTrackEvent) window.nexusTrackEvent('generate_lead', { form_id: 'contactForm', lead_type: 'professional_referral' });
           form.style.display = 'none';
           success.classList.add('show');
           success.scrollIntoView({behavior: 'smooth', block: 'center'});
         } else {
+          submitting = false;
           if (window.nexusTrackEvent) window.nexusTrackEvent('form_error', { form_id: 'contactForm', error_type: 'service' });
           submit.disabled = false;
           alert('送信中にエラーが発生しました。お手数ですが、直接メールにてご連絡ください。');
         }
       })
       .catch(() => {
+        submitting = false;
         if (window.nexusTrackEvent) window.nexusTrackEvent('form_error', { form_id: 'contactForm', error_type: 'network' });
         submit.disabled = false;
         alert('送信中にエラーが発生しました。お手数ですが、直接メールにてご連絡ください。');

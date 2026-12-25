@@ -2891,8 +2891,6 @@
     } else if (window.gtag) {
       window.gtag('event', eventName, detail);
     }
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: eventName, ...detail });
   };
 
   document.querySelectorAll('[data-event]').forEach(el => {
@@ -2908,8 +2906,10 @@
   const form = document.getElementById('contactForm');
   const success = document.getElementById('formSuccess');
   if (form) {
+    let submitting = false;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (submitting) return;
       let ok = true;
       form.querySelectorAll('[data-required]').forEach(field => {
         const row = field.closest('.form-row') || field.closest('.form-consent');
@@ -2926,14 +2926,18 @@
       });
       if (!ok) trackMarketingEvent('form_error', { form_id: 'contactForm', error_type: 'validation' });
       if (ok) {
+        submitting = true;
+        const submit = form.querySelector('.form-submit');
+        submit.disabled = true;
+        trackMarketingEvent('nexus_form_submit', { form_id: 'contactForm', lead_type: 'owner_consultation' });
         fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form)))
         })
-        .then(res => res.json())
+        .then(res => res.ok ? res.json() : { success: false })
         .then(data => {
-          if (data.success) {
+          if (data.success === true) {
             trackMarketingEvent('generate_lead', {
               form_id: 'contactForm',
               lead_type: 'owner_consultation',
@@ -2944,11 +2948,15 @@
             success.classList.add('show');
             success.scrollIntoView({behavior: 'smooth', block: 'center'});
           } else {
+            submitting = false;
+            submit.disabled = false;
             trackMarketingEvent('form_error', { form_id: 'contactForm', error_type: 'service' });
             alert('送信中にエラーが発生しました。お手数ですが、直接メールにてご連絡ください。');
           }
         })
         .catch(() => {
+          submitting = false;
+          submit.disabled = false;
           trackMarketingEvent('form_error', { form_id: 'contactForm', error_type: 'network' });
           alert('送信中にエラーが発生しました。お手数ですが、直接メールにてご連絡ください。');
         });

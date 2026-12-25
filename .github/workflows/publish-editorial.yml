@@ -23,6 +23,10 @@ jobs:
           python-version: '3.12'
       - name: Verify release boundaries
         run: python -m unittest discover -s tests
+      - name: Verify analytics and contact forms
+        run: |
+          node tests/analytics.test.cjs
+          node tests/contact-forms.test.cjs
       - name: Build only released articles
         run: python scripts/build_editorial.py --record
       - name: Record newly released articles
