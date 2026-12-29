@@ -1,4 +1,5 @@
-h1{font-size:40px;letter-spacing:0}h2{font-size:28px;letter-spacing:0}h3{font-size:20px;letter-spacing:0}
+:root{--accent:#765721}body{font-size:16px}h1{font-size:40px;letter-spacing:0}h2{font-size:28px;letter-spacing:0}h3{font-size:20px;letter-spacing:0}
+.row span,.card span{font-size:15px}footer{color:var(--muted)}header nav a{padding:8px 0}.finance-example dt small{font-size:14px}a:focus-visible{outline:3px solid #216c67;outline-offset:4px}
 .eyebrow,.brand{letter-spacing:0}.hero .priority-note a,main p a,main .list a{text-decoration:underline;text-underline-offset:4px}
 .finance-steps{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .finance-steps li{border-top:3px solid #356d65;padding-top:14px}.finance-steps b,.finance-steps span{display:block}.finance-steps span{margin-top:8px;color:var(--muted)}
